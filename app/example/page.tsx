@@ -1,4 +1,4 @@
-import { getRequestId } from "../request-id";
+import { getRequestId, withRequestContext } from "../request-id";
 
 interface Product {
   id: number;
@@ -23,12 +23,13 @@ async function fetchProducts(): Promise<Product[]> {
   ];
 }
 
-export default async function ExamplePage() {
+export default withRequestContext(async function ExamplePage() {
   const products = await fetchProducts();
 
   return (
     <main className="min-h-screen p-8">
       <h1 className="text-3xl font-bold mb-6">Products</h1>
+      <p>Request ID: {getRequestId()}</p>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {products.map((product) => (
           <div
@@ -45,4 +46,4 @@ export default async function ExamplePage() {
       </div>
     </main>
   );
-}
+})
